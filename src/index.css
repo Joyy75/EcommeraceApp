@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scroll bar form safari, chrome, opera*/
+/* .category-button-group {
+    overflow: hidden;
+} */
+
+hide scrollbar for IE, Edge , firefox
+.category-button-group {
+    -ms-overflow-style: none;   /*IE, Edge */
+    scrollbar-width: none;   /*firefox*/
+}
+
+.category-button-group::-webkit-scrollbar {
+    display: none; /*  chrome, safari, opera */
+}

@@ -35,34 +35,35 @@ const Cart = ({ cart: { id, productId, quantity } }) => {
     }
   };
   return (
-    <div className="border border-black p-5 grid grid-cols-6">
+    <div className="border-b-2 p-3 grid grid-cols-6">
       <div className="col-span-1">
         <img src={product.image} className="h-16" alt="" />
       </div>
       <div className="col-span-3">
-        <p className="mb-2">{product.title}</p>
-        <p className="text-gray-500">Price:({product.price})</p>
+        <p className="mb-2 text-gray-500">{product.title}</p>
+        <p className="text-blue-600 font-semibold">Price:({product.price})</p>
       </div>
       <div className="col-span-1">
-        <p className="mb-2">Quantity</p>
+        <p className="mb-2 text-center ">Quantity</p>
         <div className="flex gap-3">
           <button
             onClick={handleDecreaseQuantity}
-            className="bg-black text-white px-2 py-0.5"
+            className="bg-blue-300 text-black px-2 py-0.5  rounded-lg"
           >
             -
           </button>
           {quantity}
           <button
             onClick={handleIncreaseQuantity}
-            className="bg-black text-white px-2 py-0.5"
+            className="bg-pink-300 text-black px-2 py-0.5 rounded-lg"
           >
             +
           </button>
         </div>
       </div>
       <div className="col-span-1">
-        <p className="text-end text-2xl font-bold mt-3">{cost.toFixed(2)}</p>
+        <p className="text-end">Total</p>
+        <p className="text-end text-xl mt-3">{cost.toFixed(2)}</p>
       </div>
     </div>
   );

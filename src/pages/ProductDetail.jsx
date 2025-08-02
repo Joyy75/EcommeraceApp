@@ -12,10 +12,10 @@ const ProductDetail = () => {
   const currentProduct = products.find((product) => product.slug == productSlug);
   console.log(currentProduct);
   return (
-    <Container className = "px-5">
-      <Breadcrumb currentPageTitle="Product Details"/>
-      <div className="border border-black p-10 mt-5 ">
-        <div className=" grid grid-cols-1 md:grid-cols-2 ">
+    <Container className="px-5">
+      <Breadcrumb currentPageTitle="Product Details" />
+      <div className="bg-white rounded-3xl shadow-inner  shadow-blue-300 p-10 mb-6 mt-5 ">
+        <div className=" grid grid-cols-1 md:grid-cols-3 ">
           <div className="cols-span-1">
             <img
               src={currentProduct.image}
@@ -25,7 +25,7 @@ const ProductDetail = () => {
           </div>
           <div className="cols-span-1 flex flex-col gap-5 items-start">
             <h3 className="text-4xl font-bold">{currentProduct.title}</h3>
-            <p className="bg-gray-200 text-gray-700 inline-block px-5 py-1">
+            <p className="bg-yellow-200 text-gray-700 inline-block px-5 py-1 rounded-xl shadow-lg">
               {currentProduct.category}
             </p>
             <p>{currentProduct.description}</p>

@@ -9,10 +9,10 @@ export default function OrderDetails() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Your Orders</h1>
+      <h1 className="text-xl mb-6">Your Orders</h1>
       <div className="overflow-x-auto rounded-lg shadow border border-gray-200">
         <table className="min-w-full bg-white">
-          <thead className="bg-gray-100">
+          <thead className="bg-green-100">
             <tr>
               <th className="text-left py-3 px-4 font-medium text-gray-600">
                 # Order ID
@@ -50,7 +50,7 @@ export default function OrderDetails() {
                     <span
                       className={`inline-block px-2 py-1 text-xs rounded-full cursor-pointer ${
                         order.status === "Completed"
-                          ? "bg-green-100 text-green-800"
+                          ? "bg-blue-100 text-green-800"
                           : order.status === "Processing"
                           ? "bg-yellow-100 text-yellow-800"
                           : "bg-red-100 text-red-800"
@@ -78,7 +78,7 @@ export default function OrderDetails() {
             <tr className="bg-gray-100">
               <td
                 colSpan="4"
-                className="py-2 px-4 text-gray-600 text-sm text-center mt-4"
+                className="py-2 px-4 text-gray-600 text-sm text-center mt-4 bg-green-100"
               >
                 Total Orders: {orders.length}
               </td>
@@ -88,17 +88,16 @@ export default function OrderDetails() {
         <div className="text-right px-4 py-2"></div>
       </div>
       <div className="text-center mt-6">
-        <img
-          className="w-1/5 mx-auto rounded-lg "
+        {/* <img
+          className="w-1/5 mx-auto  rounded-lg "
           src="https://i.etsystatic.com/26367730/r/il/d8353c/3219177167/il_fullxfull.3219177167_ncpf.jpg"
           alt=""
-        />
+        /> */}
       </div>
       <div className=" text-center text-gray-500 text-sm mt-1">
         <p>Solution By @Joyy</p>
         <p>Contact us : +959 650 377 024</p>
         <p>Address : 123, Main Street, Anytown, 12345</p>
-        <p>Email : joyy@example.com</p>
       </div>
     </div>
   );

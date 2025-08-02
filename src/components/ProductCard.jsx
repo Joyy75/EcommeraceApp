@@ -38,19 +38,25 @@ const ProductCard = ({
   return (
     <div
       onClick={handleOpenDetail}
-      className="p-5 border border-black flex flex-col items-start gap-5"
+      className="p-5 bg-white rounded-xl shadow-2xl hover:scale-90 transition-all hover:shadow-lg cursor-pointer flex flex-col items-start gap-5"
     >
-      <img src={image} className=" h-40 line-clamp-2 " alt="" />
+      <img src={image} className=" h-40 line-clamp-3 " alt="" />
       <p className="font-bold">{title}</p>
       <Rating rate={rate} />
       <div className="flex justify-between items-end w-full ">
-        <p>{price}</p>
+        <p className="text-base">{price} $</p>
         {carts.find((cart) => cart.productId === id) ? (
-          <button onClick={handleAddedBtn} className="text-sm border border-black bg-black text-white px-4 py-1">
+          <button
+            onClick={handleAddedBtn}
+            className="text-sm border shadow-lg bg-gradient-to-br from-blue-300 to-amber-100 text-black rounded-xl px-4 py-1"
+          >
             Added
           </button>
         ) : (
-          <button onClick={handleAddCartBtn} className="border border-black px-4 py-1 text-sm ">
+          <button
+            onClick={handleAddCartBtn}
+            className=" shadow-lg bg-yellow-100  text-black rounded-xl px-4 py-1 text-sm "
+          >
             Add Cart
           </button>
         )}

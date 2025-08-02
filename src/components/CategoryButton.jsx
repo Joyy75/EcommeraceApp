@@ -10,8 +10,9 @@ const CategoryButton = ({ category: { id, name, isActive } }) => {
     <button
       onClick={handleClick}
       className={`${
-        isActive && "bg-black text-white"
-      } border border-black px-4 text-nowrap py-2 me-2 category-button`}
+        isActive &&
+        "bg-gradient-to-br from-blue-300 to-amber-100 hover:scale-95 bg-slate-600 text-black border-gray-300"
+      } shadow-inner shadow-slate-400 bg-yellow-100 border-gray-300 px-4 text-nowrap py-2 me-2 category-button rounded-xl hover:bg-gradient-to-brbg-slate-600  transition-all duration-300`}
     >
       {name}
     </button>

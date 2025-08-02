@@ -8,10 +8,10 @@ const CategorySection = () => {
   const { categories } = useCategoryStore();
 
   return (
-    <section id="category-section" className="p-5">
+    <section id="category-section" className="p-5 ">
       <Container>
         <p className="text-sm text-gray-500 mb-2">{title}</p>
-        <div className="flex overflow-scroll category-button-group">
+        <div className="flex overflow-scroll category-button-group scrollbar-hide">
           {categories.map((category) => (
             <CategoryButton key={category.id} category={category} />
           ))}

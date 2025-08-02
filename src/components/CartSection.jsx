@@ -24,6 +24,10 @@ const CartSection = () => {
   const netTotal = total + tax;
 
   const handleClick = () => {
+      if (carts.length === 0) {
+    toast.error("Your cart is empty!");
+    return;
+  }
     addOrder({
       id: Date.now(), // or use a better unique ID
       date: new Date().toLocaleString(),
@@ -39,7 +43,7 @@ const CartSection = () => {
 
   return (
     <>
-      <div className="flex flex-col gap-5 h-full">
+      <div className="flex flex-col bg-white gap-2  rounded-xl p-5 mb-5">
         {carts.length === 0 ? (
           <img
             className=" block mx-auto mt-10"
@@ -50,27 +54,27 @@ const CartSection = () => {
           carts.map((cart) => <Cart key={cart.id} cart={cart} />)
         )}
 
-        <div className="absolute bottom-10 left-0 w-full bg-white ">
+        <div className="absolute bottom-10 left-0 w-full bg-pink-200 justify-center gap-5 flex-col items-center p-5">
           <Container className="px-5">
             <div className="border-t border-black flex justify-end gap-10 py-3">
               <div className="text-right">
                 <p className="text-gray-500">Total</p>
-                <p className="font-bold">{total.toFixed(2)}</p>
+                <p className="">{total.toFixed(2)}</p>
               </div>
               <div className="text-right">
                 <p className="text-gray-500">Tax</p>
-                <p className="font-bold">{tax.toFixed(2)}</p>
+                <p className="">{tax.toFixed(2)}</p>
               </div>
               <div className="text-right">
                 <p className="text-gray-500">Net Total</p>
-                <p className="font-bold">{netTotal.toFixed(2)}</p>
+                <p className="font-medium">{netTotal.toFixed(2)}</p>
               </div>
             </div>
             <div className="text-end mb-5 mt-3">
               <Link
                 to="/order"
                 onClick={handleClick}
-                className="border border-black px-4 py-2"
+                className="shadow-inner shadow-slate-400 bg-gradient-to-br from-blue-300 to-amber-100 rounded-xl px-4 py-2"
               >
                 Order Now
               </Link>
